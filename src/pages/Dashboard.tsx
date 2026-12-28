@@ -1113,7 +1113,6 @@ export default function MedicalRecords() {
                 border: "1px solid rgba(255, 255, 255, 0.25)",
                 boxShadow: "inset 0 1px 3px rgba(0,0,0,0.15)",
                 backdropFilter: "blur(6px)",
-                direction: "auto",
                 unicodeBidi: "plaintext",
               }}
               placeholder="ابحث عن اسم طبيب/مريض "

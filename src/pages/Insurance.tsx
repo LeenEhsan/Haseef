@@ -31,7 +31,7 @@ import {
   LabelList,
   Cell,
 } from "recharts";
-import SmartInsuranceChat from "@/components/SmartInsuranceChat.tsx";
+import SmartInsuranceChat from "@/components/SmartInsuranceChat";
 
 /* ===================== Theme ===================== */
 const theme = {
@@ -1776,7 +1776,6 @@ function SearchBar(props: {
               border: "1px solid rgba(255, 255, 255, 0.25)",
               boxShadow: "inset 0 1px 3px rgba(0,0,0,0.15)",
               backdropFilter: "blur(6px)",
-              direction: "auto",
               unicodeBidi: "plaintext",
             }}
             placeholder="ابحث باسم شركة/نوع مطالبة/المستفيد "

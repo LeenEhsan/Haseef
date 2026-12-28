@@ -258,8 +258,8 @@ export default function Drugs() {
   const [error, setError] = useState<string | null>(null);
   const [firstLoadDone, setFirstLoadDone] = useState(false);
 
-  // AI (placeholder)
-  const [selectedDate, setSelectedDate] = useState<any>(null);
+  // فلتر التاريخ (YYYY-MM-DD)
+  const [selectedDate, setSelectedDate] = useState("");
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   // فلاتر و بحث
@@ -324,6 +324,9 @@ export default function Drugs() {
     if (selDrug !== "الكل" && selDoctor === "الكل") return "doctorByDrug"; // اخترنا دواء فقط
     return "none";
   }, [selDoctor, selDrug]);
+
+  const isSameDay = (value: string, day: string) =>
+    String(value || "").slice(0, 10) === day;
 
   const sameNorm = (a?: string, b?: string) => {
     const na = normalize(a || "");
@@ -539,6 +542,8 @@ export default function Drugs() {
         (r) => normalize(r.service_description) === normalize(selDrug)
       );
 
+    if (selectedDate) out = out.filter((r) => isSameDay(r.date, selectedDate));
+
     // 🔹 فلتر الرابط الإضافي
     if (linkFilterMode === "drugByDoctor" && linkFilterValue) {
       out = out.filter((r) => sameNorm(r.service_description, linkFilterValue));
@@ -568,7 +573,7 @@ export default function Drugs() {
       );
     }
     return out;
-  }, [rows, selDoctor, selDrug, qKey, linkFilterMode, linkFilterValue]);
+  }, [rows, selDoctor, selDrug, selectedDate, qKey, linkFilterMode, linkFilterValue]);
 
   /* ---------- بيانات البطاقات (لواجهة الكروت) ---------- */
   const cardRows = useMemo(() => {
@@ -610,6 +615,7 @@ export default function Drugs() {
       out = out.filter(
         (r) => normalize(r.doctor_name) === normalize(selDoctor)
       );
+    if (selectedDate) out = out.filter((r) => isSameDay(r.date, selectedDate));
     if (qKey) {
       out = out.filter((r) =>
         [
@@ -631,7 +637,7 @@ export default function Drugs() {
       );
     }
     return out;
-  }, [rows, selDoctor, qKey]);
+  }, [rows, selDoctor, selectedDate, qKey]);
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent).detail as { query: string };
@@ -770,7 +776,7 @@ export default function Drugs() {
       valueGetter: (p) => (p.node ? p.node.rowIndex + 1 : 0),
       width: 80,
       pinned: "right",
-      suppressMenu: true,
+      suppressHeaderMenuButton: true,
       resizable: false,
     },
     {
@@ -957,9 +963,9 @@ export default function Drugs() {
               </button>
             </div>
             {/* زر اختيار التاريخ — نفس تصميم السجلات التأمينية */}
-            <div className="mt-4 flex items-center justify-start">
+            <div className="relative mt-4 flex items-center justify-start">
               <button
-                onClick={() => setShowDatePicker(true)}
+                onClick={() => setShowDatePicker((open) => !open)}
                 className="inline-flex items-center gap-2 px-4 h-10 rounded-full
              
              text-xs md:text-sm font-semibold text-white
@@ -967,19 +973,29 @@ export default function Drugs() {
                 title="اختيار التاريخ"
               >
                 <CalendarDays className="size-4 text-white" />
-                <span>اختر التاريخ</span>
+                <span>{selectedDate || "اختر التاريخ"}</span>
               </button>
 
               {showDatePicker && (
-                <div className="absolute mt-2 z-[100] bg-white rounded-xl shadow-2xl p-2">
-                  <YourDatePickerComponent
-                    selected={selectedDate}
-                    onChange={(date: any) => {
-                      setSelectedDate(date);
-                      setShowDatePicker(false);
-                    }}
-                    onClose={() => setShowDatePicker(false)}
+                <div className="absolute top-full mt-2 z-[100] bg-white rounded-xl shadow-2xl p-2">
+                  <input
+                    type="date"
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                    className="h-9 px-2 text-sm text-slate-700"
+                    aria-label="اختيار التاريخ"
                   />
+                  {selectedDate && (
+                    <button
+                      onClick={() => {
+                        setSelectedDate("");
+                        setShowDatePicker(false);
+                      }}
+                      className="px-2 text-sm text-emerald-700"
+                    >
+                      مسح
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -997,6 +1013,7 @@ export default function Drugs() {
               onRunSearch={() => handleRunSearch()}
               onShowAll={() => {
                 setQ("");
+                setSelectedDate("");
                 setSelDoctor("الكل");
                 setSelDrug("الكل");
                 setSelDate("الكل");
@@ -1852,7 +1869,6 @@ function SearchBar(props: {
               border: "1px solid rgba(255, 255, 255, 0.25)",
               boxShadow: "inset 0 1px 3px rgba(0,0,0,0.15)",
               backdropFilter: "blur(6px)",
-              direction: "auto",
               unicodeBidi: "plaintext",
             }}
             placeholder="ابحث باسم الطبيب/المريض/الدواء/الكود/التاريخ…"
