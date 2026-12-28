@@ -1,0 +1,275 @@
+/* src/styles/globals.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================== */
+/* الهوية اللونية والمتغيرات العامة */
+/* =============================== */
+:root {
+  --brand-green: #0e6b43;
+  --brand-green-hover: #0f7d4d;
+  --brand-accent: #97fc4a;
+  --brand-secondary: #0d16d1;
+
+  --surface: #ffffff;
+  --ink: #111827;
+  --ink-50: rgba(0, 0, 0, 0.5);
+  --ink-60: rgba(0, 0, 0, 0.6);
+  --ink-80: rgba(0, 0, 0, 0.8);
+}
+
+/* ===== الأساس ===== */
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+body {
+  @apply min-h-screen font-poppins antialiased text-neutral-800 bg-white text-[14px];
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* خلفية لوحة السجلات */
+.bg-haseef-surface {
+  background: radial-gradient(
+      800px 500px at 15% 8%,
+      rgba(146, 227, 169, 0.15),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #f5f7fb 0%, #e9edf5 100%);
+}
+
+/* ظلال موحّدة */
+.shadow-soft {
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.07);
+}
+.shadow-ai {
+  box-shadow: 0 12px 30px rgba(13, 22, 209, 0.14);
+}
+
+/* أزرار عامة */
+button {
+  @apply rounded-full font-semibold transition-all duration-150;
+}
+
+/* بطاقات عامة */
+.card {
+  @apply bg-white rounded-2xl shadow-soft p-5;
+}
+
+/* =============================== */
+/* بطاقة AI (تدرّج متناسق)        */
+/* =============================== */
+.bg-ai-card {
+  background: linear-gradient(135deg, #0d16d1 0%, #2f3cf1 60%, #6a75ff 100%);
+}
+
+/* =============================== */
+/* فلاتر / Dropdown               */
+/* =============================== */
+.btn-filter {
+  height: 36px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--brand-green);
+  color: #fff;
+}
+.btn-filter:hover {
+  background: var(--brand-green-hover);
+}
+
+.dropdown-scroll {
+  max-height: 280px; /* طول منطقي للقوائم الطويلة */
+  overflow: auto;
+  border-radius: 12px;
+}
+
+/* =============================== */
+/* أدوات تمرير عامة                */
+/* =============================== */
+.scroll-x {
+  overflow-x: auto; /* للتمرير الأفقي عند كثرة الأعمدة */
+}
+.scroll-y {
+  overflow-y: auto; /* للتمرير العمودي عند كثرة الصفوف */
+}
+
+/* =============================== */
+/* الجداول المضغوطة + الثبات      */
+/* =============================== */
+.table-compact {
+  width: 100%;
+  border-collapse: collapse; /* يزيل الفراغات بين الخلايا */
+  border-spacing: 0;
+  table-layout: fixed; /* يمنع تمدد الأعمدة بفعل النص الطويل */
+}
+
+.table-compact thead th {
+  @apply bg-white font-medium text-black/70;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 10px;
+  font-size: 13px;
+  text-align: right;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* قصّ أحادي السطر داخل الخلايا */
+.table-compact th,
+.table-compact td {
+  padding: 6px 10px; /* يقلل ارتفاع الصف */
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: right;
+  vertical-align: middle; /* يمنع التمدد العمودي */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* صفوف متبادلة للوضوح */
+.table-compact tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* حدود خفيفة بين الصفوف */
+.table-compact tbody tr {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* خلايا تُقصّ للنص الطويل */
+.cell-clip {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* بديل يدعم الكلمات الطويلة جدًا بدون كسر التصميم (ICD, emails…) */
+.cell-clip-break {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: break-all; /* يكسر الكلمات الطويلة جدًا */
+}
+
+/* حاوية تمرير بارتفاع ثابت + رأس مثبت */
+.table-wrapper {
+  max-height: 420px; /* عدّلي حسب طول الصفحة */
+  overflow-y: auto;
+  border-radius: 12px;
+  background: transparent; /* استخدمي #fff لو تفضلين خلفية بيضاء */
+}
+
+/* شريط تمرير أنيق */
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 9999px;
+}
+
+/* محاذاة رقمية اختيارية */
+.td-num {
+  text-align: center;
+}
+
+/* أحجام أعمدة جاهزة (اختياري) */
+.col-xs {
+  max-width: 110px;
+}
+.col-sm {
+  max-width: 160px;
+}
+.col-md {
+  max-width: 220px;
+}
+.col-lg {
+  max-width: 320px;
+}
+.col-xl {
+  max-width: 480px;
+}
+
+/* قصّ متعدد الأسطر (استخدمه خارج الجداول عند الحاجة) */
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* عدد الأسطر */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =============================== */
+/* تحسينات AG Grid (اختياري)      */
+/* =============================== */
+.ag-theme-quartz {
+  direction: rtl;
+}
+.ag-theme-quartz .ag-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ag-theme-quartz .ag-header-cell-label {
+  justify-content: flex-end; /* عناوين الأعمدة إلى اليمين */
+}
+
+/* =============================== */
+/* مخططات (Recharts/Chart.js)     */
+/* =============================== */
+.chart-wrap {
+  width: 100%;
+  height: 320px; /* حجم ثابت يمنع التمدد */
+  position: relative; /* مهم لـ maintainAspectRatio:false */
+}
+.chart-gap {
+  gap: 0.5rem;
+}
+.chart-bar {
+  width: 14px;
+}
+.chart-tick {
+  @apply text-[10px] text-black/60;
+}
+.chart-val {
+  @apply text-[10px] text-black/70 mb-1;
+}
+
+/* =============================== */
+/* شاشات صغيرة                    */
+/* =============================== */
+@media (max-width: 640px) {
+  body {
+    font-size: 13px;
+  }
+  .chart-wrap {
+    height: 240px;
+  }
+}
+@media print {
+  .print\\:shadow-none {
+    box-shadow: none !important;
+  }
+  .print\\:p-3 {
+    padding: 12px !important;
+  }
+  .print\\:gap-2 {
+    gap: 8px !important;
+  }
+}

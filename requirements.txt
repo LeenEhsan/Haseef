@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+passlib[argon2]==1.7.4
+argon2-cffi
+python-jose[cryptography]
+python-dotenv
+pandas
+openpyxl
