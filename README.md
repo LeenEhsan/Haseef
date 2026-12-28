@@ -78,4 +78,4 @@ This is a cleaned-up copy of the team project. The original commits, from Novemb
 ## Team
 
 - [Layan Alshehri](https://github.com/laya1n)
-- [Leen Alsulimani](https://github.com/LeenEhsan): frontend pages and the medical records API
+- [Leen Alsulimani](https://github.com/LeenEhsan): interface design in Figma, frontend pages and the medical records API
